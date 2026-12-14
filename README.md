@@ -14,6 +14,8 @@ A browser viewer for the floors of a large office building: a 3D model with a fl
 - `functions/atlas-gate.func/` : the small server function that gates the private statements and the admin on/off switches (`gate.js`, `blob-store.js`, `index.js`).
 - `config.json` : routes and security headers.
 
+- `source/` : the build scripts, tests and feature modules that produce and check that output (see `source/README.md`).
+
 ## What is not included
 
 The building data is private and is not part of this repository: the model, drawings, plans, requirement lists, the area and FSI statements, the tender material and any tokens or keys. Without that data the pages open but show no building. The function reads its settings (admin token, storage token) from the host's environment at run time; none are stored here.
@@ -21,3 +23,4 @@ The building data is private and is not part of this repository: the model, draw
 ## Updates
 
 This repository is updated each time a new version is published.
+

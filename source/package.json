@@ -1,0 +1,9 @@
+{
+  "name": "nariman-point-atlas",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Nariman Point Atlas: build, serve and test tools, integration modules and gate function code (source only).",
+  "engines": {
+    "node": ">=22"
+  }
+}

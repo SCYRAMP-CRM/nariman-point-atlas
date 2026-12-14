@@ -1,0 +1,13 @@
+out/
+work/
+state-*/
+evidence/
+node_modules/
+.vercel/
+.env
+.env.*
+*.log
+admin-token.txt
+statements/stocks/
+drops/locked-zoom/
+local/

@@ -1,0 +1,50 @@
+/* Floor plan with real zoom: the plan is live vector SVG inside the stage, above the 3D canvas, shown only in the 2D plan view. */
+.atlasPlan{position:absolute;inset:0;background:#E9E1CF;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.atlasPlan[hidden]{display:none}
+#stage.atlasPlanOn #ovl,#stage.atlasPlanOn #scalebar,#stage.atlasPlanOn #m2dTag,#stage.atlasPlanOn .tip{visibility:hidden!important}
+.atlasPlanView{position:absolute;inset:0;cursor:grab;outline:none;touch-action:none}
+.atlasPlanView.atlasPlanDrag{cursor:grabbing}
+.atlasPlanView:focus-visible{box-shadow:inset 0 0 0 3px #C6982F}
+.atlasPlanSvg{position:absolute;inset:0;width:100%;height:100%;display:block;color:#2a211a;overflow:hidden;transform-origin:50% 50%}
+.atlasPlanSlow .atlasPlanSvg{will-change:transform}
+.atlasPlanPaper{fill:#fffdf5;stroke:none}
+.atlasPlanSvg.hasFocus .atlasPlanContent{opacity:.5}
+.atlasOutline{fill:#C6982F;fill-opacity:0;stroke:#9E2B22;stroke-opacity:.22;stroke-width:1px;pointer-events:all;cursor:pointer}
+.atlasOutline:hover{fill-opacity:.14;stroke-opacity:.75}
+.atlasOutline.on{fill-opacity:.32;stroke-opacity:1;stroke-width:3px}
+/* Overview: the floor stays in view, only lightly dimmed; the picked outlines are bright, tinted and pulse briefly */
+.atlasPlanSvg.hasFocus.isOverview .atlasPlanContent{opacity:.8}
+.atlasPlanSvg.isOverview .atlasOutline.on{fill-opacity:.5;stroke:#C4160F;stroke-width:4px}
+@keyframes atlasPulse{0%,100%{stroke-width:4px;fill-opacity:.5}45%{stroke-width:11px;fill-opacity:.8}}
+.atlasPlanPulse .atlasOutline.on{animation:atlasPulse .75s ease-in-out 2}
+.atlasPlanLabel{fill:#241a16;stroke:#fffbef;paint-order:stroke fill;stroke-linejoin:round;font-family:Inter,Arial,sans-serif;font-weight:700;pointer-events:none}
+.atlasPlanTools{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:2}
+.atlasPlanTools .btn{min-width:44px;min-height:44px;padding:6px 10px;font-size:13px;line-height:1.15;box-shadow:0 1px 4px rgba(46,42,36,.18)}
+.atlasPlanTools .atlasPlanZ{font-size:22px;font-weight:600;line-height:1;padding:4px 10px}
+.atlasPlanTools .btn[hidden]{display:none}
+.atlasPlanScale{position:absolute;left:12px;bottom:104px;display:flex;align-items:center;gap:8px;font-size:11px;color:#4a4036;pointer-events:none}
+.atlasPlanScaleBar{display:block;overflow:visible}
+.atlasPlanScaleBar path{fill:none;stroke:#4a4036;stroke-width:2px}
+.atlasPlanScale b{font-weight:600}
+.atlasPlanTag{position:absolute;left:12px;bottom:128px;max-width:calc(100% - 90px);font-size:12px;font-weight:700;color:#fff;background:#9E2B22;border-radius:8px;padding:4px 10px;pointer-events:none}
+.atlasPlanTag:empty{display:none}
+.atlasPlanMsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 32px);background:rgba(251,247,238,.96);border:1px solid #DCD3BF;border-left:4px solid #C6982F;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#2a211a;pointer-events:none;z-index:3}
+.atlasPlanMsg[hidden]{display:none}
+/* phone: the zoom buttons are a column under the page's "Options" button (clear of its view buttons and status cards); tag and scale sit above the status cards */
+@media (max-width:700px){
+  .atlasPlanTools{top:58px;bottom:auto;right:8px;transform:none;flex-direction:column;gap:4px}
+  .atlasPlanTools .btn{min-width:40px;min-height:40px;padding:4px 8px;font-size:12px}
+  .atlasPlanTools .atlasPlanZ{font-size:20px}
+  .atlasPlanScale{bottom:calc(var(--plan-hud,100px) + 8px)}
+  .atlasPlanTag{bottom:calc(var(--plan-hud,100px) + 34px);max-width:calc(100% - 80px)}
+  .atlasPlanShort .atlasPlanScale,.atlasPlanShort .atlasPlanTag{display:none}
+}
+@media (prefers-reduced-motion:reduce){.atlasPlan *{transition:none!important;animation:none!important}}
+/* "Show on plan" action inside a requirement's floor list: one per outline */
+.atlasSelShow{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;line-height:1.5;color:#9E2B22;border:1px solid #9E2B22;border-radius:999px;padding:0 10px;white-space:nowrap}
+.atlasSelFloor:hover .atlasSelShow,.atlasSelFloor:focus-visible .atlasSelShow{background:#9E2B22;color:#fff}
+/* the 3D slab status chip describes the 3D scene; the vector plan has its own tag */
+#stage.atlasPlanOn #j3SlabStatus{display:none!important}
+/* one Clear highlight on screen: the plan's own column keeps it; the drawers' copies and the units chip (it repeats the plan's status line) stay hidden while the plan shows */
+body:has(#stage.atlasPlanOn) .atlasBlockChip{display:none!important}
+body:has(#stage.atlasPlanOn) :is(.atlasRequirementDrawer,.atlasTotalTools) .atlasZoomClear{display:none!important}

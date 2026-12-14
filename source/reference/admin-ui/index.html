@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Option 3J admin</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/3j/admin/admin.css">
+<script src="/3j/admin/admin.js" defer></script>
+</head>
+<body data-state="locked">
+<main id="atlas-admin" class="shell">
+  <header class="masthead">
+    <p class="eyebrow">Option 3J &middot; operator</p>
+    <h1>Private section switches</h1>
+    <p class="lede">Turn each private stock on or off for the public viewer. This page holds no private data.</p>
+  </header>
+
+  <noscript><p class="notice notice-error">This page needs JavaScript to work. Nothing is shown without it.</p></noscript>
+
+  <section id="signin" class="card" aria-labelledby="signin-title">
+    <h2 id="signin-title">Sign in</h2>
+    <p class="muted">Enter the admin token. It stays in this tab&rsquo;s memory only and is never saved.</p>
+    <div class="field" role="group" aria-labelledby="signin-title">
+      <label for="token">Admin token</label>
+      <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" maxlength="512" aria-describedby="signin-msg">
+    </div>
+    <div class="actions">
+      <button id="unlock" type="button" class="btn btn-primary">Unlock</button>
+    </div>
+    <p id="signin-msg" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="panel" class="card" aria-labelledby="panel-title" hidden>
+    <div class="panel-head">
+      <h2 id="panel-title">Option 3J</h2>
+      <div class="actions">
+        <button id="refresh" type="button" class="btn">Refresh</button>
+        <button id="signout" type="button" class="btn">Sign out</button>
+      </div>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <ul class="rows">
+      <li class="row" data-key="dp">
+        <div class="row-main">
+          <div class="row-text">
+            <span id="label-dp" class="row-title">DP Plan</span>
+            <span id="state-dp" class="row-state" data-value="unknown">Unknown</span>
+          </div>
+          <button id="sw-dp" type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="label-dp state-dp" disabled></button>
+        </div>
+        <div id="confirm-dp" class="confirm" role="group" aria-label="Confirm enabling DP Plan" hidden>
+          <p>Show <strong>DP Plan</strong> to everyone who opens the page? It becomes readable at once. Turning it off later cannot recall a copy someone already saved.</p>
+          <div class="actions">
+            <button id="confirm-dp-yes" type="button" class="btn btn-primary">Show DP Plan</button>
+            <button id="confirm-dp-no" type="button" class="btn">Cancel</button>
+          </div>
+        </div>
+      </li>
+      <li class="row" data-key="fsi">
+        <div class="row-main">
+          <div class="row-text">
+            <span id="label-fsi" class="row-title">FSI statement under 33(19)</span>
+            <span id="state-fsi" class="row-state" data-value="unknown">Unknown</span>
+          </div>
+          <button id="sw-fsi" type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="label-fsi state-fsi" disabled></button>
+        </div>
+        <div id="confirm-fsi" class="confirm" role="group" aria-label="Confirm enabling FSI statement under 33(19)" hidden>
+          <p>Show <strong>FSI statement under 33(19)</strong> to everyone who opens the page? It becomes readable at once. Turning it off later cannot recall a copy someone already saved.</p>
+          <div class="actions">
+            <button id="confirm-fsi-yes" type="button" class="btn btn-primary">Show FSI statement under 33(19)</button>
+            <button id="confirm-fsi-no" type="button" class="btn">Cancel</button>
+          </div>
+        </div>
+      </li>
+      <li class="row" data-key="builtup">
+        <div class="row-main">
+          <div class="row-text">
+            <span id="label-builtup" class="row-title">Built-up statement</span>
+            <span id="state-builtup" class="row-state" data-value="unknown">Unknown</span>
+          </div>
+          <button id="sw-builtup" type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="label-builtup state-builtup" disabled></button>
+        </div>
+        <div id="confirm-builtup" class="confirm" role="group" aria-label="Confirm enabling Built-up statement" hidden>
+          <p>Show <strong>Built-up statement</strong> to everyone who opens the page? It becomes readable at once. Turning it off later cannot recall a copy someone already saved.</p>
+          <div class="actions">
+            <button id="confirm-builtup-yes" type="button" class="btn btn-primary">Show Built-up statement</button>
+            <button id="confirm-builtup-no" type="button" class="btn">Cancel</button>
+          </div>
+        </div>
+      </li>
+      <li class="row" data-key="area">
+        <div class="row-main">
+          <div class="row-text">
+            <span id="label-area" class="row-title">Construction area</span>
+            <span id="state-area" class="row-state" data-value="unknown">Unknown</span>
+          </div>
+          <button id="sw-area" type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="label-area state-area" disabled></button>
+        </div>
+        <div id="confirm-area" class="confirm" role="group" aria-label="Confirm enabling Construction area" hidden>
+          <p>Show <strong>Construction area</strong> to everyone who opens the page? It becomes readable at once. Turning it off later cannot recall a copy someone already saved.</p>
+          <div class="actions">
+            <button id="confirm-area-yes" type="button" class="btn btn-primary">Show Construction area</button>
+            <button id="confirm-area-no" type="button" class="btn">Cancel</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <p id="verified" class="muted small"></p>
+  </section>
+
+  <footer class="foot muted small">
+    A switch can be on while its stock file is missing; the public viewer then still gets nothing.
+  </footer>
+</main>
+</body>
+</html>
