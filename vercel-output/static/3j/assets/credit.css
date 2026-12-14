@@ -1,1 +1,2 @@
-.j3-credit{position:fixed;right:12px;bottom:6px;z-index:2;margin:0;padding:0;font:500 11px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.01em;color:#5b5144;opacity:.85;text-shadow:0 0 3px rgba(255,255,255,.7);white-space:nowrap;pointer-events:none}
+.j3-brand{position:relative}
+.j3-byline{position:absolute;left:0;top:100%;margin:-3px 0 0;padding:0;font:500 10px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.01em;color:#5b5144;white-space:nowrap;pointer-events:none;z-index:1}
