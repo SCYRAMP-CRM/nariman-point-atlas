@@ -1,0 +1,101 @@
+
+html[data-atm-ready="1"] body.atlasDrawerOpen[data-atm-dock="left"] .layout {
+  margin-inline-start:calc(var(--atm-width) + 14px); margin-inline-end:0;
+}
+html[data-atm-ready="1"] body.atlasDrawerOpen[data-atm-dock="right"] .layout {
+  margin-inline-start:0; margin-inline-end:calc(var(--atm-width) + 14px);
+}
+html[data-atm-ready="1"] body.atlasDrawerOpen:is([data-atm-dock="free"],[data-atm-dock="mobile"]) .layout {
+  margin-inline:0;
+}
+#j3Directory[data-atm-drawer] { box-sizing:border-box; width:var(--atm-width); }
+#j3Directory[data-atm-drawer][data-atm-dock="right"] {
+  inset-inline-start:auto; inset-inline-end:12px;
+}
+#j3Directory[data-atm-drawer][data-atm-dock="free"] {
+  inset:auto; left:var(--atm-left); top:var(--atm-top); height:var(--atm-free-h);
+  max-height:none; box-shadow:0 9px 32px #29231832;
+}
+#j3Directory[data-atm-drawer]:is([data-atm-dock="left"],[data-atm-dock="right"]) { max-height:none; }
+#j3Directory[data-atm-moving="1"] {
+  transform:translate3d(var(--atm-dx),var(--atm-dy),0); height:var(--atm-drag-h);
+  inset-block-end:auto; box-shadow:0 10px 36px #2923183a; user-select:none;
+}
+#j3Directory[data-atm-target="left"],#j3Directory[data-atm-target="right"] {
+  outline:2px dashed #98631d; outline-offset:-2px;
+}
+#j3Directory[data-atm-phase="closing"][hidden] {
+  display:flex!important; position:fixed!important; inset:auto!important;
+  left:var(--atm-exit-x)!important; top:var(--atm-exit-y)!important;
+  width:var(--atm-exit-w)!important; height:var(--atm-exit-h)!important;
+  max-height:none!important; pointer-events:none!important; user-select:none;
+}
+
+#j3Directory[data-atm-drawer] .j3head {
+  display:grid; grid-template-columns:18px minmax(0,1fr) auto; align-items:center;
+  column-gap:7px; padding:12px 17px 8px; touch-action:none;
+  position:sticky; top:0; z-index:3; background:var(--card2,#fbf7ee);
+}
+#j3Directory[data-atm-drawer] .j3head h2 {
+  font-size:clamp(16px,1.5vw,22px); overflow-wrap:anywhere; line-height:1.16;
+}
+#j3Directory[data-atm-compact="1"] .j3head { row-gap:5px; grid-template-columns:18px minmax(0,1fr); }
+#j3Directory[data-atm-compact="1"] .j3head > .atm-grip { grid-row:1 / span 2; }
+#j3Directory[data-atm-compact="1"] .j3head > :not(.atm-grip) { grid-column:2; }
+#j3Directory[data-atm-compact="1"] .j3head > .atm-actions { justify-self:end; }
+#j3Directory[data-atm-drawer] .atm-actions { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+#j3Directory[data-atm-drawer] .atm-actions .btn {
+  min-width:37px; min-height:40px; padding:5px 8px; font-size:12px; line-height:1.2;
+}
+#j3Directory[data-atm-drawer] .atm-grip {
+  width:16px; height:32px; border-radius:5px; display:grid; place-items:center; cursor:grab;
+}
+#j3Directory[data-atm-drawer] .atm-grip::before {
+  content:""; width:10px; height:18px; border-radius:2px;
+  background:radial-gradient(circle,#827057 1.1px,transparent 1.25px) 0 0/5px 5px;
+}
+#j3Directory[data-atm-moving="1"] .atm-grip { cursor:grabbing; }
+#j3Directory[data-atm-drawer] .j3results { overflow-anchor:none; }
+
+#j3Directory[data-atm-drawer] .atm-divider {
+  display:grid; place-items:center; position:absolute; inset-inline-end:0;
+  top:50%; translate:0 -50%; width:24px; height:clamp(48px,22%,110px);
+  z-index:2; border:0; border-radius:7px 0 0 7px; background:#f3eadb;
+  color:#69482d; cursor:ew-resize; touch-action:none; user-select:none;
+}
+#j3Directory[data-atm-dock="right"] .atm-divider {
+  inset-inline-end:auto; inset-inline-start:0; border-radius:0 7px 7px 0;
+}
+#j3Directory[data-atm-drawer] .atm-divider::before {
+  content:""; display:block; width:4px; height:32px; border-radius:5px; background:currentColor; opacity:.66;
+}
+#j3Directory[data-atm-drawer] .atm-divider:hover,
+#j3Directory[data-atm-resizing="1"] .atm-divider { background:#e7d5b9; }
+#j3Directory[data-atm-drawer] .atm-divider:focus-visible,
+#j3Directory[data-atm-drawer] .atm-actions .btn:focus-visible {
+  outline:2px solid #8b570d; outline-offset:-3px;
+}
+.atm-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+@media(max-width:850px) {
+  #j3Directory[data-atm-drawer]:not([data-atm-phase="closing"]) {
+    position:relative; inset:auto; width:100%; height:var(--atm-mobile-h); max-height:none;
+    grid-row:1; box-shadow:none; transform:none; scroll-padding-block-start:var(--atm-head-h,53px);
+  }
+  #j3Directory[data-atm-drawer] .j3head {
+    grid-template-columns:minmax(0,1fr) auto; padding:4px 10px; touch-action:auto;
+  }
+  #j3Directory[data-atm-drawer] .atm-grip,#j3Directory[data-atm-drawer] .atm-dock { display:none; }
+  #j3Directory[data-atm-drawer] .atm-actions .btn { min-height:44px; min-width:44px; }
+  #j3Directory[data-atm-drawer] .atm-divider {
+    position:relative; inset:auto; translate:none; width:100%; height:44px; flex:0 0 44px; border-radius:0;
+    border-block-start:1px solid #dfd2bc; cursor:ns-resize;
+  }
+  #j3Directory[data-atm-drawer] .atm-divider::before { width:32px; height:4px; }
+  html[data-atm-ready="1"] body.atlasDrawerOpen[data-atm-dock="mobile"] .stage {
+    height:max(300px,calc(100dvh - var(--hh,120px) - var(--atm-mobile-h) - 24px));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #j3Directory[data-atm-drawer] { animation:none!important; transition:none!important; }
+}

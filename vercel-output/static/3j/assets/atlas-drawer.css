@@ -1,0 +1,185 @@
+body.atlasDrawerOpen .layout { margin-inline-start:min(50vw, 960px); }
+body.atlasDrawerOpen #flpanel, body.atlasDrawerOpen #fpanel { display:none !important; }
+.atlasRequirementDrawer[hidden] { display:none !important; }
+.atlasRequirementDrawer {
+  position:fixed; inset-block-start:var(--hh,120px); inset-block-end:12px; inset-inline-start:12px;
+  width:calc(min(50vw,960px) - 14px); display:flex; flex-direction:column;
+  min-width:0; min-height:0; z-index:51; overflow:hidden;
+  background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:14px;
+}
+.atlasRequirementDrawer .j3head { align-items:center; }
+.atlasRequirementDrawer .j3head h2 { margin:0; }
+.atlasRequirementDrawer .j3head .up, .atlasRequirementDrawer .j3head p { display:none; }
+.atlasRequirementDrawer .j3filters { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+.atlasRequirementDrawer .j3query { grid-column:1 / -1; }
+.atlasRequirementDrawer .j3results { flex:1; min-height:0; overflow:auto; }
+.atlasRequirementDrawer .j3results li > button {
+  display:flex; width:100%; min-height:44px; padding:8px 6px; align-items:center; justify-content:space-between;
+  text-align:start; gap:8px; background:none; color:inherit; border:0; font:inherit; cursor:pointer;
+}
+.atlasRequirementDrawer .j3results li > button:hover,
+.atlasRequirementDrawer .j3results li > button[aria-current=true] { background:var(--bg); }
+.atlasRequirementDrawer .j3results li > button small { display:block; color:var(--ink2); }
+.atlasRequirementDrawer .j3results li ul { padding-inline-start:16px; }
+.atlasRequirementDrawer .atlasBrowse { display:flex; flex-wrap:wrap; gap:6px; padding:0 19px 8px; }
+.atlasRequirementDrawer .atlasBrowse[hidden] { display:none; }
+.atlasRequirementDrawer .atlasBrowse button[aria-pressed=true],
+.atlasViewMode button[aria-pressed=true] { background:#75281f; color:white; border-color:#75281f; }
+.atlasRequirementDrawer .atlasPickStatus { padding:4px 19px; margin:0; color:var(--ink2); }
+.atlasRequirementDrawer .atlasPickStatus:empty { display:none; }
+.atlasViewMode { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.atlasViewMode .btn { min-height:36px; }
+#stage .atlasViewMode { display:inline-flex; }
+#fpanel .fphead > .atlasViewMode { margin-inline-end:8px; }
+#fpanel [data-pv] { display:none !important; }
+.atlasModePdf { text-decoration:none; }
+.atlasModePdf[hidden] { display:none !important; }
+@media (max-width:850px) {
+  body.atlasDrawerOpen .layout { margin-inline-start:0; }
+  .atlasRequirementDrawer {
+    position:relative; inset:auto; width:100%; grid-row:1; height:min(42dvh,360px);
+  }
+  body.atlasDrawerOpen .stage { min-height:300px; height:max(300px,calc(100dvh - var(--hh,120px) - min(42dvh,360px) - 24px)); }
+  .atlasRequirementDrawer .j3head { padding:8px 12px 4px; }
+  .atlasRequirementDrawer .j3head h2 { font-size:17px; }
+  .atlasRequirementDrawer .j3filters { padding:0 12px 5px; }
+  .atlasRequirementDrawer .j3count, .atlasRequirementDrawer .atlasPickStatus { padding:3px 12px; }
+  .atlasRequirementDrawer .atlasBrowse { flex-wrap:nowrap; overflow-x:auto; padding:0 12px 6px; }
+  .atlasRequirementDrawer .atlasBrowse button { flex:none; white-space:nowrap; }
+  .atlasRequirementDrawer .j3results { padding-inline:12px; }
+}
+@media (max-width:420px) {
+  .atlasRequirementDrawer .j3filters select { font-size:14px; min-height:32px; }
+  .atlasRequirementDrawer .j3filters input { min-height:34px; }
+}
+
+
+#j3Active { inline-size:21ch; overflow:hidden; text-overflow:ellipsis; }
+
+/* ---- Larger result labels (Search Requirements and Total Requirements) ---- */
+.atlasRequirementDrawer .j3results li strong { display:block; font-size:1.1875rem; line-height:1.28; font-weight:700; color:var(--ink); overflow-wrap:anywhere; }
+.atlasRequirementDrawer .j3results li small { font-size:.8125rem; line-height:1.35; margin-top:3px; }
+.atlasRequirementDrawer .j3results .j3open { font-size:.875rem; }
+.atlasRequirementDrawer .j3results h3 { font-size:.9375rem; }
+@media (max-width:850px) { .atlasRequirementDrawer .j3results li strong { font-size:1.125rem; } }
+
+/* ---- Selected-requirement strip: large label and one Floors control, in the header ---- */
+#j3SelReq { position:relative; padding:8px 12px 10px; background:var(--card2); border-top:1px solid var(--line); color:var(--ink); }
+#j3SelReq[hidden] { display:none !important; }
+.atlasSelBar { display:flex; align-items:center; gap:10px; }
+.atlasSelCopy { flex:1 1 auto; min-width:0; }
+.atlasSelKicker { display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; font-weight:700; color:var(--brick); }
+.atlasSelName { display:block; font-size:clamp(1.3rem, 2.6vw, 1.75rem); line-height:1.2; font-weight:700; overflow-wrap:break-word; }
+.atlasSelMeta { display:block; margin-top:2px; font-size:.8125rem; color:var(--ink2); }
+.atlasSelMeta[hidden] { display:none; }
+#j3SelReq .atlasSelToggle { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:6px 12px; text-align:start; }
+#j3SelReq .atlasSelToggle:disabled { opacity:.7; cursor:default; }
+.atlasSelToggleText { display:grid; line-height:1.15; }
+.atlasSelCount { font-size:.75rem; font-weight:600; color:var(--ink2); }
+.atlasSelChevron { flex:none; transition:transform .15s ease; }
+.atlasSelToggle[aria-expanded=true] .atlasSelChevron { transform:rotate(180deg); }
+#j3SelReq .atlasSelClear { flex:none; min-height:44px; padding:6px 10px; }
+.atlasSelStatus { margin:4px 0 0; font-size:.8125rem; color:var(--ink2); }
+.atlasSelStatus:empty { display:none; }
+.atlasSelFloors {
+  position:absolute; z-index:95; inset-inline:12px; top:calc(100% - 2px); max-height:min(60dvh, 480px); overflow:auto;
+  overscroll-behavior:contain; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:6px 12px 10px;
+  box-shadow:0 14px 40px rgba(46,42,36,.28);
+}
+.atlasSelFloors[hidden] { display:none !important; }
+.atlasSelGroup h3 { display:flex; align-items:center; gap:8px; margin:10px 0 4px; font-size:.9375rem; color:var(--brick); }
+.atlasSelN { font-size:.75rem; font-weight:700; color:var(--ink2); background:var(--bg); border-radius:999px; padding:1px 8px; }
+.atlasSelNote, .atlasSelFine { margin:2px 0 6px; font-size:.8125rem; line-height:1.35; color:var(--ink2); }
+.atlasSelFine { margin-top:10px; font-size:.75rem; }
+.atlasSelList { list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fffdf8; }
+.atlasSelList li + li { border-top:1px solid var(--line); }
+.atlasSelFloor { display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; min-height:44px; padding:7px 10px; text-align:start; background:none; border:0; border-inline-start:4px solid transparent; color:inherit; font:inherit; cursor:pointer; }
+.atlasSelFloor strong { font-size:1rem; line-height:1.25; }
+.atlasSelFloor small { font-size:.8125rem; line-height:1.3; color:var(--ink2); overflow-wrap:anywhere; }
+.atlasSelFloor:hover { background:var(--bg); }
+.atlasSelFloor:focus-visible { outline:2px solid #166c9d; outline-offset:-3px; }
+.atlasSelFloor[data-state=verified] { border-inline-start-color:#2f6b3a; }
+.atlasSelFloor[data-state=pending] { border-inline-start-color:#b9a98b; border-inline-start-style:dashed; }
+.atlasSelFloor[aria-current=true] { background:#f5dfb8; }
+@media (min-width:851px) { .atlasSelFloors { inset-inline-start:auto; width:min(520px, calc(100% - 24px)); } }
+@media (max-width:520px) {
+  #j3SelReq { padding:6px 10px 8px; }
+  .atlasSelBar { flex-wrap:wrap; }
+  .atlasSelCopy { flex:1 1 100%; }
+  #j3SelReq .atlasSelToggle { flex:1 1 auto; justify-content:space-between; }
+  .atlasSelName { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; font-size:1.25rem; }
+  #j3SelReq .atlasSelToggle { padding:6px 8px; }
+  #j3SelReq .atlasSelClear { padding:6px 8px; }
+  .atlasSelFloors { inset-inline:6px; }
+}
+
+/* ---- "Loading plan…": in-place, no modal, no timer; honours reduced motion ---- */
+.atlasSpin { display:inline-block; flex:none; box-sizing:border-box; width:14px; height:14px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:atlasSpin .8s linear infinite; vertical-align:-2px; }
+@keyframes atlasSpin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .atlasSpin { animation:none; border-right-color:currentColor; opacity:.55; } }
+.atlasPlanLoad { position:absolute; z-index:20; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:8px; max-width:calc(100% - 24px); padding:8px 14px; border-radius:999px; background:rgba(251,247,238,.95); border:1px solid var(--line); box-shadow:0 6px 20px rgba(46,42,36,.22); font-size:.9375rem; font-weight:600; color:var(--ink); pointer-events:none; }
+.atlasPlanLoad[hidden] { display:none !important; }
+.atlasSelStatus[data-state=loading] { display:flex; align-items:center; gap:8px; font-weight:600; color:var(--ink); }
+.atlasSelStatus[data-state=unavailable] { display:inline-block; margin-top:6px; padding:3px 10px; border:1px dashed #9b8a6e; border-radius:999px; background:var(--bg); color:var(--ink); }
+.atlasRequirementDrawer.atlasSelActive .atlasPickStatus { display:none; }
+.atlasResult[aria-busy=true], .atlasSelFloor[aria-busy=true] { position:relative; cursor:progress; }
+.atlasResult[aria-busy=true]::after, .atlasSelFloor[aria-busy=true]::after { content:""; position:absolute; inset-inline-end:10px; top:10px; box-sizing:border-box; width:14px; height:14px; border:2px solid #7a1f1a; border-right-color:transparent; border-radius:50%; animation:atlasSpin .8s linear infinite; }
+@media (prefers-reduced-motion:reduce) { .atlasResult[aria-busy=true]::after, .atlasSelFloor[aria-busy=true]::after { animation:none; border-right-color:#7a1f1a; opacity:.55; } }
+
+/* ---- Search → Grades hierarchy (appended to atlas-drawer.css by build/make-overlay.mjs) ---- */
+.atlasRequirementDrawer .atlasGradeTools { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; padding:0 19px 6px; flex:none; }
+.atlasRequirementDrawer .atlasGradeTools[hidden] { display:none; }
+.atlasGradeTools .atlasSeg { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.atlasGradeTools .btn { min-height:36px; padding-block:4px; }
+.atlasGradeTools .atlasGradeSel { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; }
+.atlasGradeTools .atlasGradeSel select { font:inherit; font-size:15px; font-weight:400; min-height:36px; background:#fffdf8; color:var(--ink); border:1px solid #c6bca6; border-radius:6px; padding:2px 6px; min-width:0; }
+.atlasGradeTools .btn[aria-pressed=true] { background:#75281f; color:white; border-color:#75281f; }
+.atlasRequirementDrawer.atlasGradeTreeOn .j3filters label:has([data-group]) { display:none; }   /* "Group by" only groups the flat list */
+.atlasTree { display:block; }
+.atlasTree .atlasNode { border-bottom:1px solid var(--line); }
+.atlasTree .atlasNode .atlasNode { border-bottom:0; margin-inline-start:12px; border-inline-start:2px solid var(--line); }
+.atlasTree .atlasNodeHead { display:flex; align-items:stretch; gap:8px; }
+.atlasTree .atlasNodeTitle { flex:1 1 auto; min-width:0; margin:0; font-size:inherit; }
+.atlasTree .atlasToggle { display:flex; width:100%; min-height:48px; align-items:center; gap:10px; padding:6px 6px; text-align:start;
+  background:none; color:inherit; border:0; font:inherit; cursor:pointer; }
+.atlasTree .atlasToggle:hover { background:var(--bg); }
+.atlasTree .atlasToggleText { display:block; min-width:0; }
+.atlasTree .atlasToggleText strong { display:block; font-size:1.0625rem; line-height:1.28; font-weight:700; color:var(--ink); overflow-wrap:anywhere; }
+.atlasTree .atlasToggleText small { display:block; color:var(--ink2); font-size:12px; }
+.atlasTree .atlasCaret { flex:none; width:0; height:0; border-block:5px solid transparent; border-inline-start:7px solid var(--brick); }
+.atlasTree .atlasToggle[aria-expanded=true] .atlasCaret { border-inline:5px solid transparent; border-block-start:7px solid var(--brick); border-block-end:0; }
+.atlasTree .atlasNode[data-depth="0"] > .atlasNodeHead .atlasToggleText strong { font-size:1.1875rem; }
+.atlasTree .atlasShowFloor { flex:none; align-self:center; min-height:44px; white-space:nowrap; }
+.atlasTree .atlasNodeBody[hidden] { display:none; }
+.atlasTree .atlasNodeBody { padding-block-end:4px; }
+.atlasTree .atlasDeptGroup { margin:8px 0 2px 8px; font-size:13px; color:var(--brick); overflow-wrap:anywhere; }
+.atlasTree .atlasDeptGroup.atlasPseudo { color:var(--ink2); font-style:italic; }
+.atlasTree ul.atlasUnits { list-style:none; margin:0; padding:0 0 0 8px; }
+.atlasTree .atlasUnits li { border-bottom:1px solid var(--line); }
+.atlasTree .atlasUnits li:last-child { border-bottom:0; }
+.atlasTree .atlasUnit { display:flex; width:100%; min-height:44px; padding:8px 6px; align-items:center; justify-content:space-between;
+  text-align:start; gap:8px; background:none; color:inherit; border:0; font:inherit; cursor:pointer; }
+.atlasTree .atlasUnit:hover, .atlasTree .atlasUnit[aria-current=true] { background:var(--bg); }
+.atlasTree .atlasUnitFixed { cursor:default; }
+.atlasTree .atlasUnit strong { display:block; font-size:1rem; line-height:1.28; font-weight:700; color:var(--ink); overflow-wrap:anywhere; }
+.atlasTree .atlasUnit small { display:block; color:var(--ink2); font-size:12px; overflow-wrap:anywhere; }
+.atlasTree .atlasUnit .j3open { flex:none; color:var(--brick); font-size:12px; font-weight:700; white-space:nowrap; }
+.atlasTree .atlasTreeNote { margin:6px 8px; padding:6px 8px; color:var(--ink2); font-size:13px; background:var(--card); border-radius:6px; }
+.atlasTree button:focus-visible { outline:2px solid #825000; outline-offset:2px; }
+@media (max-width:850px) {
+  /* phone drawer height belongs to the drawer-motion divider (--atm-mobile-h); nothing here sets it. Reclaim room instead:
+     the field captions collapse (inputs keep placeholder / aria-label), worth ~28px of tree area. */
+  .atlasRequirementDrawer.atlasGradeTreeOn .j3filters label { font-size:0; gap:0; }
+  /* the stage pill and the strip already say what the pick did; keep the drawer's own status line for screen readers only */
+  .atlasRequirementDrawer.atlasGradeTreeOn .atlasPickStatus { position:absolute; width:1px; height:1px; padding:0; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .atlasGradeTools .atlasViewPrefix, .atlasGradeTools .atlasGradeSel > span { display:none; }
+  .atlasRequirementDrawer .atlasGradeTools { padding:0 12px 4px; gap:4px 8px; flex-wrap:nowrap; overflow-x:auto; }
+  .atlasGradeTools .atlasSeg { flex:none; flex-wrap:nowrap; }
+  .atlasGradeTools .btn, .atlasGradeTools .atlasGradeSel select { min-height:40px; white-space:nowrap; padding-block:2px; }
+  .atlasGradeTools .atlasGradeSel { flex:none; }
+  .atlasTree .atlasNode .atlasNode { margin-inline-start:6px; }
+}
+@media (max-width:420px) {
+  .atlasTree .atlasShowFloor { padding-inline:8px; }
+  .atlasTree .atlasToggleText strong { font-size:1rem; }
+}

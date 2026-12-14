@@ -1,0 +1,128 @@
+.atlasTotalDialog,.atlasTotalDock{
+ --at-ink:#26221c;--at-muted:#5c5142;--at-line:#d9c9af;--at-accent:#802c22;
+ --at-paper:#fffaf0;--at-tint:#f2e8d7;
+ color:var(--at-ink);background:var(--at-paper);
+}
+.atlasTotalDialog{
+ width:min(1120px,calc(100vw - 32px));max-width:unset;max-height:88dvh;
+ margin:auto;border:1px solid var(--at-line);border-radius:16px;padding:0;
+ box-shadow:0 18px 60px #241a163f;overflow:hidden;
+}
+.atlasTotalDialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.atlasTotalDialog [hidden],.atlasTotalDock[hidden]{display:none!important}
+.atlasTotalDialog::backdrop{background:#2418158c}
+.atlasTotalHead{padding:16px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--at-line)}
+.atlasTotalHead h2{font-size:clamp(1.2rem,2.8vw,1.58rem);margin:3px 0;font-weight:730;line-height:1.28}
+.atlasTotalHead small{font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--at-accent)}
+.atlasTotalActions,.atlasTotalToggle{display:flex;flex-wrap:wrap;gap:7px}
+.atlasTotalNote{padding:8px 20px 6px;margin:0;color:var(--at-muted);font-size:.86rem}
+.atlasTotalSchedule,.atlasTotalDetail{overflow:auto;min-height:0;padding:7px 20px 20px}
+.atlasTotalTools{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.atlasTotalField{display:grid;gap:4px;max-width:100%;font-size:.82rem;color:var(--at-muted)}
+.atlasTotalField select{min-height:36px;padding:4px 8px;border:1px solid var(--at-line);border-radius:8px;background:#fff;color:var(--at-ink);max-width:100%;font:inherit}
+.atlasTotalButton{border:1px solid var(--at-line);border-radius:10px;padding:6px 11px;min-height:36px;background:#fff;color:var(--at-ink);font:inherit;font-size:.82rem;cursor:pointer}
+.atlasTotalButton:hover,.atlasTotalRowButton:hover{background:var(--at-tint)}
+.atlasTotalToggle .atlasTotalButton[aria-pressed=true]{background:var(--at-accent);color:#fff;border-color:var(--at-accent)}
+.atlasTotalScroll{overflow:auto;border:1px solid var(--at-line);border-radius:10px;max-height:min(58dvh,610px)}
+.atlasTotalTable{text-align:start;width:100%;border-collapse:collapse;border-spacing:0;font-size:.85rem}
+.atlasTotalTable caption{text-align:start;font-weight:700;padding:10px}
+.atlasTotalTable thead{position:sticky;top:0;z-index:1;background:var(--at-tint)}
+.atlasTotalTable th,.atlasTotalTable td{padding:7px 9px;text-align:start;border-bottom:1px solid #e9dfcf;vertical-align:top}
+.atlasTotalTable tbody td{overflow-wrap:anywhere}
+.atlasTotalTable .atlasTotalGroup th{font-size:.75rem;color:var(--at-accent);background:#f6efe2}
+.atlasTotalRowButton{background:transparent;display:block;text-align:start;min-width:110px;min-height:32px;border:0;padding:4px;border-radius:5px;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--at-accent);cursor:pointer}
+.atlasTotalDialog :focus-visible,.atlasTotalDock :focus-visible{outline:2px solid var(--at-accent);outline-offset:3px}
+.atlasTotalEmpty,.atlasTotalDetailTitle p,.atlasTotalCard p{color:var(--at-muted);line-height:1.45}
+.atlasTotalDetailTitle h3{font-size:1.25rem;margin:.4em 0}
+.atlasTotalDetailTitle p{margin:.2em 0 .7em;font-size:.9rem}
+.atlasTotalCards{display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+.atlasTotalCard{padding:12px;border:1px solid var(--at-line);border-radius:10px;background:#fff}
+.atlasTotalCard h4{margin:0 0 6px;font-size:1rem}
+.atlasTotalFacts{display:grid;grid-template-columns:minmax(120px,1fr) 1.2fr;margin:0;gap:0 8px;font-size:.88rem}
+.atlasTotalFacts dt,.atlasTotalFacts dd{margin:0;border-bottom:1px solid #f2e8d9;padding:6px 0}
+.atlasTotalFacts dt{color:var(--at-muted)}
+.atlasTotalLocations summary{cursor:pointer;color:var(--at-accent);font-weight:650;padding:7px 0;min-height:34px}
+.atlasTotalLocation{border-top:1px solid #e7ddcd;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;font-size:.88rem}
+.atlasTotalLocation small{display:block;color:var(--at-muted);line-height:1.35;margin-top:3px}
+.atlasTotalLocation button{flex:none}
+.atlasTotalDock{position:fixed;inset:auto 12px 12px auto;z-index:90;box-shadow:0 4px 22px #241a1633;
+ border:1px solid var(--at-line);border-radius:12px;padding:8px 10px;max-width:min(410px,calc(100vw - 24px));display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.atlasTotalDock p{margin:0;font-size:.86rem;flex:1 1 170px}
+@media(max-width:720px){
+ .atlasTotalDialog{width:calc(100vw - 12px);max-height:95dvh;border-radius:12px}
+ .atlasTotalHead{padding:9px 11px;gap:7px}
+ .atlasTotalButton{min-height:40px}
+ .atlasTotalNote{padding:7px 11px}
+ .atlasTotalSchedule,.atlasTotalDetail{padding:6px 10px 12px}
+ .atlasTotalTools{gap:7px}
+ .atlasTotalToggle .atlasTotalButton{font-size:.79rem}
+ .atlasTotalField select{font-size:16px}
+ .atlasTotalScroll{max-height:55dvh}
+ .atlasTotalTable thead{position:static}
+ .atlasTotalTable th,.atlasTotalTable td{padding:6px 7px}
+ .atlasTotalCards{grid-template-columns:1fr}
+ .atlasTotalLocation{flex-wrap:wrap}
+}
+@media(max-width:720px){
+ .atlasTotalScroll{overflow:visible;max-height:none}
+ .atlasTotalTable,.atlasTotalTable caption,.atlasTotalTable tbody,.atlasTotalTable tr:not(.atlasTotalGroup),.atlasTotalTable .atlasTotalGroup{
+   display:block;width:100%;box-sizing:border-box
+ }
+ .atlasTotalTable thead{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .atlasTotalTable .atlasTotalGroup th{display:block;border-block:1px solid var(--at-line)}
+ .atlasTotalTable tbody tr:not(.atlasTotalGroup){padding:4px 7px 8px;border-bottom:1px solid var(--at-line)}
+ .atlasTotalTable tr:not(.atlasTotalGroup) th{display:block;border:0;padding:3px 0;margin:0}
+ .atlasTotalTable .atlasTotalRowButton{min-height:42px}
+ .atlasTotalTable td[data-field]{display:grid;grid-template-columns:minmax(85px,40%) minmax(0,1fr);column-gap:7px;padding:5px 0;font-size:.81rem}
+ .atlasTotalTable td[data-field]::before{content:attr(data-field);font-weight:620;color:var(--at-muted)}
+}
+.atlasTotalReported{margin:4px 0 9px;padding-inline-start:1.25rem;font-size:.84rem;color:var(--at-muted)} .atlasTotalReported li{margin:.32em 0}.atlasTotalReported small{display:block}
+
+
+@media(max-width:720px){
+ .atlasTotalSchedule,.atlasTotalDetail{min-inline-size:0}
+ .atlasTotalTools{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+ .atlasTotalTools>*{min-inline-size:0;max-inline-size:100%}
+ .atlasTotalField{grid-template-columns:minmax(0,1fr)}
+ .atlasTotalField select{inline-size:100%;min-inline-size:0;max-inline-size:100%;box-sizing:border-box;text-overflow:ellipsis}
+ .atlasTotalToggle .atlasTotalButton{min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+}
+
+
+body.atlasTotalDrawerOpen .layout{margin-inline-start:min(50vw,960px)}
+body.atlasTotalDrawerOpen #flpanel,
+body.atlasTotalDrawerOpen #fpanel{display:none!important}
+.atlasTotalDrawer[hidden]{display:none!important}
+.atlasTotalDrawer{
+ display:flex;flex-direction:column;position:fixed;inset:auto;inset-inline-start:12px;
+ inset-block-start:var(--hh,120px);inset-block-end:12px;
+ inline-size:calc(min(50vw,960px) - 14px);min-inline-size:0;min-block-size:0;
+ max-block-size:none;box-sizing:border-box;margin:0;z-index:51;box-shadow:none
+}
+.atlasTotalDrawer .atlasTotalHead,.atlasTotalDrawer .atlasTotalNote,.atlasTotalInlineResult{flex:0 0 auto}
+.atlasTotalDrawer .atlasTotalHead{padding:10px 13px;gap:8px}
+.atlasTotalDrawer .atlasTotalNote{padding:6px 13px}
+.atlasTotalDrawer .atlasTotalSchedule,.atlasTotalDrawer .atlasTotalDetail{flex:1 1 auto;padding:7px 13px 13px;min-inline-size:0}
+.atlasTotalDrawer .atlasTotalScroll{max-height:none;min-inline-size:0}
+.atlasTotalDrawer .atlasTotalTable{font-size:.79rem}
+.atlasTotalDrawer .atlasTotalReported li+li{margin-top:8px}
+.atlasTotalInlineResult{
+ color:var(--at-accent);background:var(--at-tint);margin:0;padding:5px 13px;
+ border-block:1px solid var(--at-line);font-size:.82rem;
+}
+.atlasTotalInlineResult p{margin:0}
+@media(max-width:850px){
+ body.atlasTotalDrawerOpen .layout{margin-inline-start:0}
+ .atlasTotalDrawer{
+   position:relative;inset:auto;inline-size:100%;grid-row:1;
+   block-size:min(44dvh,372px)
+ }
+ body.atlasTotalDrawerOpen .stage{
+   min-height:300px;height:max(300px,calc(100dvh - var(--hh,120px) - min(44dvh,372px) - 24px))
+ }
+ .atlasTotalDrawer .atlasTotalHead{padding:6px 9px}
+ .atlasTotalDrawer .atlasTotalHead h2{font-size:1.14rem}
+ .atlasTotalDrawer .atlasTotalNote{padding:3px 9px;font-size:.78rem}
+ .atlasTotalDrawer .atlasTotalSchedule,.atlasTotalDrawer .atlasTotalDetail{padding:6px 9px 9px}
+}
+.atlasTotalDrawer .atlasTotalReported .atlasTotalButton{display:block;margin:.3rem 0 .35rem;}

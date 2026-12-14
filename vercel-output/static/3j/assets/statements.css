@@ -1,0 +1,192 @@
+/*
+ * Option 3J client statements: styles for statements.js (sibling file, autoinit).
+ * Contains NO domain content. Every selector is namespaced j3st- (plus the html.j3st-dp state
+ * class), so it cannot restyle the viewer, the landing pages or the WebGL-denied fallback.
+ * The :root custom property below is a load probe: statements.js shows nothing if it is missing.
+ */
+:root { --j3st-css: 1; }
+
+.j3st-bar, .j3st-panel, .j3st-cover, .j3st-live {
+  --j3st-accent: var(--brick, var(--accent, #9E2B22));
+  --j3st-paper: var(--card2, var(--paper, #FBF7EE));
+  --j3st-ground: var(--card, var(--ground, #F4EFE1));
+  --j3st-line: var(--line, #DCD3BF);
+  --j3st-ink: var(--ink, #2E2A24);
+  --j3st-soft: var(--ink2, var(--soft, #4C463C));
+  --j3st-focus: #135789;
+  box-sizing: border-box;
+}
+.j3st-bar *, .j3st-panel *, .j3st-cover * { box-sizing: border-box; }
+
+.j3st-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- toolbar group (inside the viewer .views row, the fallback controls row, or the landing header) ---------- */
+.j3st-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 0; max-width: 100%; }
+.j3st-bar[hidden], .j3st-bar [hidden] { display: none !important; }
+/* Squeezed stage (native requirement drawer open on a phone): the stage toolbar is taller than the stage and the viewer's own
+   bottom-left status chips lie over its lower rows. (1) Our group trails the native tools (order) so it never pushes a native
+   button, e.g. Roads, down under those chips; (2) it paints above such native stage overlays so its toggles stay clickable.
+   It stays below every fixed native panel (z 51+) and below the DP cover header and our own panel (z 70). */
+.j3st-bar { order: 99; position: relative; z-index: 12; }
+.j3st-seg { display: inline-flex; border: 1px solid var(--j3st-line); border-radius: 999px; overflow: hidden; background: rgba(251, 247, 238, .95); }
+
+:is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn {
+  appearance: none; -webkit-appearance: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; margin: 0; padding: 8px 14px;
+  font: inherit; font-size: 12.5px; font-weight: 650; line-height: 1.2; white-space: nowrap;
+  color: var(--j3st-accent); background: rgba(251, 247, 238, .95);
+  border: 1px solid var(--j3st-line); border-radius: 999px;
+  cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent;
+}
+:is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn:hover { border-color: var(--j3st-accent); }
+:is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn:focus-visible { outline: 3px solid var(--j3st-focus); outline-offset: 2px; }
+:is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-seg .j3st-btn { border: 0; border-radius: 0; background: transparent; }
+:is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-seg .j3st-btn:focus-visible { outline-offset: -4px; }
+:is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn[aria-pressed="true"], :is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn[aria-expanded="true"] {
+  color: #fff; background: var(--j3st-accent); border-color: var(--j3st-accent);
+}
+/* state is not carried by colour alone */
+:is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-seg .j3st-btn[aria-pressed="true"]::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; font-weight: 800; }
+:is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn[aria-expanded="true"]::after { content: "\00a0\25B8"; content: "\00a0\25B8" / ""; }
+
+/* ---------- side panel: Area / FSI statement (and DP on landing pages) ---------- */
+.j3st-panel {
+  position: fixed; z-index: 70; top: var(--j3st-ptop, var(--hh, 12px)); bottom: 12px; right: max(12px, env(safe-area-inset-right, 0px));
+  width: min(540px, calc(100vw - 24px));
+  display: flex; flex-direction: column; min-height: 0;
+  font: 14px/1.5 "Inter", "Segoe UI", system-ui, sans-serif;
+  color: var(--j3st-ink); background: var(--j3st-paper);
+  border: 1px solid var(--j3st-line); border-radius: 14px; box-shadow: 0 8px 30px rgba(46, 42, 36, .3);
+}
+.j3st-panel[hidden], .j3st-cover[hidden] { display: none !important; }
+.j3st-phead { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--j3st-line); }
+.j3st-title { flex: 1; min-width: 0; margin: 0; font-size: 1.05rem; line-height: 1.25; font-weight: 700; color: var(--j3st-accent); overflow-wrap: anywhere; }
+.j3st-title:focus { outline: none; }
+.j3st-title:focus-visible { outline: 3px solid var(--j3st-focus); outline-offset: 2px; }
+.j3st-pbody { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px 16px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.j3st-close { flex: none; }
+
+/* ---------- shared statement content (text and tables only; no images are ever created) ---------- */
+.j3st-status { margin: 0 0 .6rem; color: var(--j3st-soft); }
+.j3st-status:empty { display: none; }
+.j3st-panel > .j3st-status { margin: 8px 16px 0; }
+.j3st-meta { margin: 0 0 .6rem; }
+.j3st-badge {
+  display: inline-block; padding: 2px 10px; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  color: #5a420a; background: #f8edd0; border: 1px solid #C6982F; border-radius: 999px;
+}
+.j3st-summary { margin: .2rem 0 .9rem; overflow-wrap: anywhere; }
+.j3st-block { margin: 0 0 1.1rem; }
+.j3st-block h3 { margin: 0 0 .35rem; font-size: .95rem; line-height: 1.3; color: var(--j3st-accent); overflow-wrap: anywhere; }
+.j3st-block p { margin: .35rem 0; overflow-wrap: anywhere; }
+.j3st-tablewrap {
+  max-width: 100%; overflow: auto; margin: .4rem 0;
+  border: 1px solid var(--j3st-line); border-radius: 8px; touch-action: pan-x pan-y;
+}
+.j3st-tablewrap:focus-visible { outline: 3px solid var(--j3st-focus); outline-offset: 2px; }
+.j3st-table { width: 100%; min-width: 28rem; border-collapse: collapse; font-size: 13px; background: #fff; color: var(--j3st-ink); }
+.j3st-table th {
+  padding: .45rem .6rem; text-align: left; vertical-align: bottom; font-size: .78rem; line-height: 1.25;
+  color: #fff; background: var(--j3st-accent);
+}
+.j3st-table td { padding: .45rem .6rem; vertical-align: top; border-top: 1px solid var(--j3st-line); overflow-wrap: anywhere; }
+.j3st-table td.j3st-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* phone (the standard two-row top bar, up to 650 px): with a statement on, Search / Total / the statements / Floors are ONE row that scrolls sideways, so the top bar keeps exactly the height it has without the statements and the 3D stage stays where it was (camera framing untouched). The status line (All floors / Preview) stays put; a fade at the edge shows that the row scrolls. */
+@media (max-width: 650px) {
+  #j3Toolbar.j3st-onerow { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; grid-template-rows: auto auto; justify-content: start; align-content: start; column-gap: 5px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  #j3Toolbar.j3st-onerow::-webkit-scrollbar { display: none; }
+  #j3Toolbar.j3st-onerow > .j3status { grid-row: 1; grid-column: 1 / span 6; position: sticky; left: 0; width: calc(100vw - 24px); box-sizing: border-box; }
+  #j3Toolbar.j3st-onerow > .btn, #j3Toolbar.j3st-onerow > .j3st-statementnav > .btn { grid-row: 2; white-space: nowrap; }
+  #j3Toolbar.j3st-onerow > .j3st-statementnav { display: contents !important; }
+  #j3Toolbar.j3st-onerow > #b3jFloors { order: 0; }
+  #j3Toolbar.j3st-onerow.j3st-more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+  #j3Toolbar.j3st-onerow.j3st-more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 34px), transparent); }
+  #j3Toolbar.j3st-onerow.j3st-more-l.j3st-more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, transparent, #000 34px, #000 calc(100% - 34px), transparent); }
+  #j3Toolbar.j3st-onerow .btn:focus-visible { outline-offset: -3px; }
+}
+/* tablet / narrow desktop windows (the top bar is one line): the same one scrolling line, so the bar and the stage keep their place */
+@media (min-width: 651px) and (max-width: 1240px) {
+  #j3Toolbar.j3st-onerow { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+  #j3Toolbar.j3st-onerow::-webkit-scrollbar { display: none; }
+  #j3Toolbar.j3st-onerow > *, #j3Toolbar.j3st-onerow > .j3st-statementnav > * { flex: none !important; white-space: nowrap; }
+  #j3Toolbar.j3st-onerow > .j3st-statementnav { display: contents !important; }
+  #j3Toolbar.j3st-onerow.j3st-more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+  #j3Toolbar.j3st-onerow.j3st-more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 34px), transparent); }
+  #j3Toolbar.j3st-onerow.j3st-more-l.j3st-more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, transparent, #000 34px, #000 calc(100% - 34px), transparent); }
+  #j3Toolbar.j3st-onerow .btn:focus-visible { outline-offset: -3px; }
+}
+.j3st-note { margin: 1rem 0 0; font-size: .85rem; color: var(--j3st-soft); }
+
+/* ---------- DP Plan cover: opaque reversible covering of the stage (viewer) or of the 2D plan area (fallback) ---------- */
+.j3st-cover {
+  position: absolute; inset: 0; z-index: 10; overflow: auto;
+  padding: var(--j3st-top, 72px) 16px 20px;
+  font: 14px/1.5 "Inter", "Segoe UI", system-ui, sans-serif;
+  color: var(--j3st-ink); background: var(--j3st-paper);
+  overscroll-behavior: contain; touch-action: pan-x pan-y pinch-zoom; cursor: auto; user-select: text;
+}
+.j3st-cover .j3st-inner { max-width: 60rem; margin: 0 auto; }
+.j3st-chead {
+  position: sticky; top: var(--j3st-top, 72px); z-index: 1; display: flex; align-items: center; gap: 8px;
+  margin: 0 0 .5rem; padding: 2px 0 6px; background: var(--j3st-paper); border-bottom: 1px solid var(--j3st-line);
+}
+.j3st-cover .j3st-title { flex: 1; min-width: 0; margin: 0; font-size: 1.2rem; }
+/* The scene stays in the DOM and keeps its state; the toolbar stays above the cover so the user can always switch back. */
+html.j3st-dp #stage .views, html.j3st-dp #stage #pToggle { z-index: 11; }
+html.j3st-dp #stage .views > :not(.j3st-bar), html.j3st-dp #stage #pToggle { opacity: .4; }
+html.j3st-dp #stage .views > :not(.j3st-bar) { cursor: not-allowed; }
+/* WebGL-denied fallback: the cover takes the place of the 2D plan area, which is only hidden, never removed */
+#j3WebglFallback .j3st-cover { position: static; z-index: auto; overflow: visible; padding: 8px 0 16px; background: transparent; margin-block: .75rem; }
+#j3WebglFallback.j3st-surface-dp > .j3fb-plan,
+#j3WebglFallback.j3st-surface-dp > #j3FallbackStatus,
+#j3WebglFallback.j3st-surface-dp > section:not(.j3st-cover) { display: none !important; }
+#j3WebglFallback .j3st-bar { align-self: end; }
+#j3WebglFallback .j3st-chead { position: static; }
+
+/* ---------- landing pages ---------- */
+.top .j3st-bar { margin-inline-start: auto; }
+.top .j3st-bar .j3st-btn { font-size: .88rem; border-radius: 8px; }
+
+/* ---------- small screens: bottom sheet, wrapping toolbar ---------- */
+@media (max-width: 960px) {
+  .j3st-panel {
+    top: auto; bottom: 0; left: 0; right: 0; width: auto;
+    max-height: min(82vh, calc(100vh - var(--j3st-ptop, 12px))); max-height: var(--j3st-pmax, min(82dvh, calc(100dvh - var(--j3st-ptop, 12px))));
+    min-height: min(240px, var(--j3st-pmax, 240px)); border-radius: 16px 16px 0 0;
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    box-shadow: 0 -6px 24px rgba(46, 42, 36, .25);
+  }
+  .j3st-cover { padding-inline: 12px; }
+}
+@media (max-width: 650px) {
+  html.j3active .j3st-bar { justify-content: center; }
+  .top .j3st-bar { margin-inline-start: 0; }
+}
+@media (max-width: 420px) {
+  :is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn { padding: 8px 10px; font-size: 12px; }
+  .j3st-pbody { padding-inline: 12px; }
+}
+
+@media (forced-colors: active) {
+  :is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn[aria-pressed="true"], :is(.j3st-bar, .j3st-panel, .j3st-cover) .j3st-btn[aria-expanded="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+  .j3st-panel, .j3st-cover { border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .j3st-bar, .j3st-panel, .j3st-cover { scroll-behavior: auto; }
+}
+/* private statements are never printed */
+@media print { .j3st-bar, .j3st-panel, .j3st-cover { display: none !important; } }
+
+/* No authenticated Fort DP overlay: inline fallback, never a dialog. */
+.j3st-dp-availability{align-self:center;font-size:.75rem;color:var(--ink2,#5b5144);padding-inline:.35rem;white-space:normal}
+
+#j3Toolbar > .j3st-statementnav { display: contents; }
+#j3Toolbar .j3st-statementnav > .j3st-btn { order: 0; min-height: 42px; }
+.j3st-table tfoot td, .j3st-table tfoot th {
+  font-weight: 700; background: var(--j3st-paper); border-top: 2px solid var(--j3st-line);
+}
+.j3st-table tfoot th { text-align: left; padding: .45rem .6rem; }

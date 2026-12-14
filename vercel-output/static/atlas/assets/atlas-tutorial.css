@@ -1,0 +1,52 @@
+
+.atlasTourPair{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:flex-end;gap:.42rem;flex:0 0 auto;white-space:nowrap}
+.atlasTourPair #b3jReset,.atlasTourPair #bReset{margin-inline-start:0}
+#atlasTourStart{
+ min-block-size:36px;padding:.38rem .78rem;border:1px solid #98685a;border-radius:999px;
+ color:#762d23;background:#fff9ed;font:inherit;font-size:.82rem;font-weight:720;cursor:pointer;
+}
+#atlasTourStart:hover{background:#f7e8d6}
+#atlasTourStart:focus-visible,.atlasTour button:focus-visible,.atlasTour h2:focus-visible{
+ outline:2px solid #a33b28;outline-offset:2px
+}
+.atlasTour{
+ position:fixed;inset:0;margin:0;max-inline-size:none;max-block-size:none;
+ inline-size:100%;block-size:100%;border:0;padding:0;overflow:hidden;background:transparent;color:#27211b;
+}
+.atlasTour[open]{display:block}
+.atlasTour::backdrop{background:transparent}
+.atlasTour [hidden]{display:none!important}
+.atlasTourVeil{position:fixed;inset:0;background:#23170f82}
+.atlasTourSpot{position:fixed;pointer-events:none;box-sizing:border-box;border-radius:13px;border:2px solid #ffd9a4;box-shadow:0 0 0 170vmax #23170f82}
+.atlasTourCard{
+ position:fixed;z-index:1;inline-size:min(402px,calc(100vw - 28px));max-block-size:calc(100dvh - 28px);
+ overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+ background:#fffaf0;border:1px solid #e7cfad;border-radius:16px;padding:14px 16px 15px;
+ box-shadow:0 12px 48px #281a1445;font-family:system-ui,sans-serif;font-size:.89rem;line-height:1.42;
+}
+.atlasTourHead,.atlasTourNav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.atlasTourEyebrow{font-weight:730;font-size:.75rem;letter-spacing:.025em;color:#762d23}
+.atlasTour button{
+ border-radius:9px;border:1px solid #d7c3a7;background:#fff;color:#663329;
+ padding:6px 10px;min-block-size:36px;line-height:1.25;font:inherit;font-weight:650;cursor:pointer;
+}
+.atlasTour button:hover:not(:disabled){background:#f4e6d3}
+.atlasTour .atlasTourSkip{font-size:.77rem;padding:4px 7px;color:#574837;background:transparent}
+.atlasTour button:disabled{cursor:default;opacity:.45}
+.atlasTourCount{margin:9px 0 2px;font-size:.74rem;color:#625442}
+.atlasTourProgress{display:block;width:100%;height:7px;accent-color:#8c3628;margin:0 0 10px}
+.atlasTourCard h2{font-size:1.22rem;margin:0 0 5px;line-height:1.25}
+.atlasTourCopy{margin:0 0 10px}
+.atlasTourWhere{color:#695645;font-size:.78rem;margin:5px 0 10px}
+.atlasTourNav{border-top:1px solid #eee0cd;padding-top:8px}
+.atlasTour .atlasTourNext{background:#8b3225;color:white;border-color:#8b3225;min-inline-size:66px}
+.atlasTour .atlasTourNext:hover:not(:disabled){background:#702419}
+@media(max-width:480px){
+ .atlasTourPair{gap:.33rem}
+ #atlasTourStart{padding:.36rem .61rem;min-block-size:35px;font-size:.75rem}
+ .atlasTourCard{padding:12px 13px 13px}
+ .atlasTour button{min-block-size:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .atlasTour,.atlasTour *, .atlasTour::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

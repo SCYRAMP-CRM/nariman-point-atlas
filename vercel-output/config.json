@@ -1,0 +1,689 @@
+{
+  "version": 3,
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "default-src 'self';script-src 'self';style-src 'self';img-src 'self' data:;connect-src 'self';font-src 'self';worker-src 'self';object-src 'none';base-uri 'none';form-action 'none';frame-ancestors 'none'"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/atlas-gate(?:/.*)?$",
+      "dest": "/atlas-gate?__route=notfound",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "src": "^/3j-admin/?$",
+      "dest": "/atlas-gate?__route=alias",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "src": "^/api/atlas/features$",
+      "dest": "/atlas-gate?__route=features",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "src": "^/api/atlas/section$",
+      "dest": "/atlas-gate?__route=section",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "src": "^/api/atlas/admin/features$",
+      "dest": "/atlas-gate?__route=admin-features",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "src": "^/3j/admin/?$",
+      "dest": "/3j/admin/index.html",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      }
+    },
+    {
+      "src": "^/3j/admin/(admin\\.js|admin\\.css)$",
+      "dest": "/3j/admin/$1",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "src": "^/3j/admin(?:/.*)?$",
+      "dest": "/atlas-gate?__route=notfound",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "src": "/3[jJ]/?",
+      "dest": "/3j/atlas-view.html",
+      "headers": {
+        "Cache-Control": "no-cache",
+        "X-Atlas-Edition": "3j"
+      }
+    },
+    {
+      "src": "/3[jJ]/(?:3D(?:/floor/-?[0-9]+)?/?|viewer[.]html|3j[.]html|directory[.]html)/?",
+      "dest": "/3j/atlas-view.html"
+    },
+    {
+      "src": "/3[lL]/?",
+      "dest": "/atlas/index.html",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "src": "/3[lL]/(?:3D(?:/floor/-?[0-9]+)?/?)",
+      "dest": "/atlas/index.html"
+    },
+    {
+      "src": "/atlas/releases/rel-b67901ccf9b2/plans/(LVL-49|LVL-50)[.]svg",
+      "dest": "/atlas/plans/$1.svg"
+    },
+    {
+      "src": "/atlas/releases/rel-b67901ccf9b2/(plans|outline|requirements)/(LVL-[0-9-]+[.](?:svg|json))",
+      "dest": "/releases/3j-preview-b67901ccf9b2/$1/$2"
+    },
+    {
+      "src": "/",
+      "status": 302,
+      "headers": {
+        "Location": "/3j/",
+        "Cache-Control": "no-store",
+        "X-Atlas-Edition": "3j"
+      }
+    },
+    {
+      "src": "/nariman-atlas/?",
+      "dest": "/atlas-view.html"
+    },
+    {
+      "src": "/(?:3D(?:/floor/-?[0-9]+)?/?|building-3d[.]html|viewer[.]html)",
+      "dest": "/atlas-view.html"
+    },
+    {
+      "src": "/(?:3j-directory/?|3j[.]html)",
+      "dest": "/directory.html"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL--1[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL--1.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL--2[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL--2.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL--3[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL--3.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-0[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-0.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-1[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-1.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-10[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-10.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-11[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-11.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-12[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-12.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-13[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-13.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-14[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-14.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-15[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-15.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-16[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-16.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-17[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-17.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-18[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-18.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-19[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-19.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-2[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-2.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-20[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-20.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-21[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-21.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-22[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-22.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-23[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-23.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-24[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-24.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-25[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-25.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-26[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-26.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-27[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-27.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-28[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-28.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-29[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-29.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-3[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-3.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-30[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-30.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-31[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-31.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-32[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-32.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-33[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-33.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-34[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-34.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-35[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-35.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-36[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-36.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-37[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-37.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-38[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-38.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-39[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-39.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-4[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-4.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-40[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-40.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-41[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-41.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-42[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-42.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-43[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-43.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-44[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-44.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-45[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-45.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-46[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-46.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-47[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-47.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-48[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-48.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-49[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-49.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-5[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-5.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-50[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-50.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-51[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-51.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-52[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-52.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-53[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-53.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-54[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-54.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-55[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-55.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-56[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-56.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-57[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-57.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-58[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-58.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-59[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-59.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-6[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-6.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-7[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-7.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-8[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-8.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-9[.]pdf",
+      "dest": "/releases/3j-preview-b67901ccf9b2/pdf/3J/LVL-9.pdf"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL--1[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL--1.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL--2[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL--2.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL--3[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL--3.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-0[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-0.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-1[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-1.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-10[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-10.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-11[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-11.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-12[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-12.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-13[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-13.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-14[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-14.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-15[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-15.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-16[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-16.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-17[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-17.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-18[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-18.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-19[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-19.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-2[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-2.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-20[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-20.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-21[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-21.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-22[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-22.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-23[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-23.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-24[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-24.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-25[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-25.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-26[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-26.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-27[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-27.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-28[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-28.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-29[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-29.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-3[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-3.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-30[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-30.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-31[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-31.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-32[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-32.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-33[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-33.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-34[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-34.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-35[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-35.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-36[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-36.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-37[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-37.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-38[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-38.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-39[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-39.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-4[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-4.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-40[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-40.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-41[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-41.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-42[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-42.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-43[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-43.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-44[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-44.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-45[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-45.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-46[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-46.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-47[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-47.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-48[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-48.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-49[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-49.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-5[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-5.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-50[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-50.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-51[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-51.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-52[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-52.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-53[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-53.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-54[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-54.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-55[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-55.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-56[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-56.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-57[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-57.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-58[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-58.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-59[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-59.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-6[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-6.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-7[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-7.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-8[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-8.svg"
+    },
+    {
+      "src": "/3j/releases/3j-preview-b67901ccf9b2/plans/LVL-9[.]svg",
+      "dest": "/releases/3j-preview-b67901ccf9b2/plans/LVL-9.svg"
+    },
+    {
+      "src": "/3j/data/3j-landing-fea1308def9b[.]json",
+      "dest": "/data/3j-landing-fea1308def9b.json"
+    },
+    {
+      "src": "/3j/data/3j-model[.]json",
+      "dest": "/data/3j-model.json"
+    },
+    {
+      "src": "/3j/data/3j-search-index[.]json",
+      "dest": "/data/3j-search-index.json"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/.*",
+      "status": 404
+    }
+  ]
+}

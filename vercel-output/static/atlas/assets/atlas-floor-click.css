@@ -1,0 +1,22 @@
+
+body.atlasDrawerOpen.fp-open.atlasFloorOver #fpanel { display: flex !important; left: auto; right: 10px; width: min(360px, calc(100vw - 24px)); }
+@media (max-width: 960px) {
+  body.atlasDrawerOpen.fp-open.atlasFloorOver #fpanel { left: 0; right: 0; width: auto; }
+}
+
+
+.atlasSheetHandle { display: none; }
+@media (max-width: 960px) {
+  body.fp-open #fpanel, body.fp-open #fpanel.drawer { max-height: 40dvh; }
+  body.fp-open.atlasSheetFull #fpanel, body.fp-open.atlasSheetFull #fpanel.drawer { max-height: 84dvh; }
+  .atlasSheetHandle { display: block; flex: none; width: 100%; height: 26px; padding: 0; border: 0; background: transparent; cursor: ns-resize; touch-action: none; }
+  .atlasSheetHandle::before { content: ""; display: block; width: 40px; height: 4px; margin: 10px auto 0; border-radius: 4px; background: #b9ad9c; }
+}
+
+@media (max-width: 600px) {
+  
+  body.atlasDrawerOpen #stage .hud > *:not(.atlasBlockChip) { display: none; }
+  
+  #stage .views { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; right: 92px; }
+  #stage .views > * { flex: none; }
+}

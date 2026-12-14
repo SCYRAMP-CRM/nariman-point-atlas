@@ -1,0 +1,9 @@
+.atlasSelectedPlanLabel[hidden]{display:none!important}
+.atlasSelectedPlanLabel {
+  color:#21180f;background:#fffbef;border:1px solid #927149;border-inline-start:4px solid #904322;
+  max-inline-size:min(32rem,100%);line-height:1.25;padding:6px 9px;overflow-wrap:anywhere;
+  pointer-events:none!important;font:650 13px/1.25 system-ui,sans-serif;
+  box-shadow:0 1px 6px #29180d1c;
+}
+.atlasSelectedPlanLabel small{display:block;font:600 11px/1.2 system-ui,sans-serif;color:#604629;margin-block-end:2px}
+@media(max-width:650px){.atlasSelectedPlanLabel{font-size:12px;max-inline-size:100%;padding:5px 8px}}

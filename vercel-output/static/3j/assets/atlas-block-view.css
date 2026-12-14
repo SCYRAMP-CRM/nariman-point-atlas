@@ -1,0 +1,6 @@
+.atlasBlockChip{border-left:4px solid #f08c00}
+.atlasBlockChip[hidden]{display:none}
+.atlasBlockChip small{display:block;opacity:.75}
+.atlasBlockChip strong{display:block}
+/* phone: the stage's button row is wider than the stage and was centred, so its left end (2D Top, 3D Normal) lay outside it and could not be scrolled to */
+@media (max-width:650px){html.j3active #stage .views{justify-content:flex-start}}

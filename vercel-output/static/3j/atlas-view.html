@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-option3j-standalone="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nariman Point Atlas | RBI New Central Office</title>
+<meta name="robots" content="noindex">
+
+<meta name="description" content="Explore Option 3J floor plates, plans and requirements.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%239E2B22%27/%3E%3Cpath d=%27M7 21l9-5 9 5-9 5zM7 15l9-5 9 5-9 5zM7 9l9-5 9 5-9 5z%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%271.8%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="/3j/assets/3j-viewer.css"><link rel="stylesheet" href="/3j/assets/3j-directory.css"><link rel="stylesheet" href="/3j/assets/atlas-drawer.css">
+<script src="/3j/assets/3j-boot.js"></script><script type="module" src="/3j/assets/3j-start.js"></script><!-- atlas-statements:begin -->
+<link rel="stylesheet" href="/3j/assets/statements.css">
+<script type="module" src="/3j/assets/statements.js"></script>
+<!-- atlas-statements:end -->
+<link rel="stylesheet" href="/3j/assets/atlas-tender-total.css">
+<script type="module" src="/3j/lib/atlas-tender-total.js" data-atlas-total="" data-total-sha256="7012784964a3f77cd4ed786cc9d725300cdea57938ee2cb667887f3721ac2141"></script>
+<link rel="stylesheet" href="/3j/assets/atlas-drawer-motion.css">
+<script type="module" src="/3j/assets/atlas-drawer-motion.js"></script>
+<link rel="stylesheet" href="/3j/assets/atlas-tutorial.css">
+<script type="module" src="/3j/assets/atlas-tutorial.js"></script>
+<link rel="stylesheet" href="/3j/assets/atlas-floor-click.css">
+<link rel="stylesheet" href="/3j/assets/atlas-zoom-mode.css">
+<link rel="stylesheet" href="/3j/assets/credit.css">
+<link rel="stylesheet" href="/3j/assets/atlas-block-view.css">
+<script type="module" src="/3j/lib/atlas-zoom-mode.js"></script>
+<script type="module" src="/3j/lib/atlas-floor-click.js"></script>
+<script type="module" src="/3j/lib/atlas-units-focus.js"></script>
+<script type="module" src="/3j/lib/atlas-stage-visible.js"></script>
+<script type="module" src="/3j/lib/atlas-chip-pill.js"></script>
+<script type="module" src="/3j/lib/atlas-block-view.js"></script>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <div><div class="eyebrow">RBI New Central Office · Nariman Point</div><h1 class="title">Nariman Point Atlas</h1></div>
+  <div class="tbtns"><button type="button" class="back" id="bReset" title="Restore the whole building and default view">&#8634; Reset</button></div>
+</div></div>
+<div class="err" id="err"></div>
+<div class="layout">
+  <aside class="flpanel" id="flpanel" aria-label="Floors">
+    <div id="flHandle" role="separator" aria-orientation="vertical" aria-label="Resize the floors panel" tabindex="0"></div>
+    <div class="fphead"><b>Floors</b><button class="btn" id="flClose" aria-label="Close the floors panel">Close</button></div>
+    <div class="flbody" id="flBody"></div>
+  </aside>
+  <aside class="fpanel" id="fpanel" aria-label="Floor information">
+    <div id="fpHandle" role="separator" aria-orientation="vertical" aria-label="Resize the floor panel" tabindex="0"></div>
+    <div class="fphead"><b id="fpTitle">Floor information</b><button class="btn" id="fpClose" aria-label="Close the floor panel">Close</button></div>
+    <div id="fpEmpty">Select a floor (click it in the model or pick it in Floors).</div>
+    <div class="fpbody" id="fpBody"></div>
+  </aside>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="3D model of the building. Drag to rotate, pinch or scroll to zoom, two fingers or right-drag to move, tap a floor to select it."></canvas>
+    <div id="ovl"></div>
+    <div class="tip" id="tip"></div>
+    <div class="views">
+      <button id="bFl" aria-pressed="false" title="Show or hide the floors list">Floors</button><button data-view="iso">Fit all</button><button data-view="iso" data-sel="1">Fit selected</button><button data-view="top">Top</button><button data-view="S" title="View from the sheet bottom = from the south-east (north is 49.45&deg; clockwise from sheet-up)">SE</button><button data-view="E" title="View from the sheet right = from the north-east">NE</button><button id="bGrow" aria-pressed="false" title="Show or hide the growth / extensions in red (compare volumes, growth labels, red hatch, growth arrows)">Growth</button><button id="bOsp" disabled title="not loaded" aria-pressed="false">Open spaces</button><button id="bCut" aria-pressed="false" title="Hide every floor above the selected one">Remove top part</button><button id="bFp" aria-pressed="false" title="Show or hide the floor information panel">Floor info</button>
+    </div>
+    <button class="btn" id="pToggle" aria-label="Show or hide the options panel">Options</button>
+    <div id="compass" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="22" fill="rgba(251,247,238,.9)" stroke="#DCD3BF"/><g><path d="M24 6l6 18h-12z" fill="#9E2B22"/><path d="M24 42l6-18h-12z" fill="#8C8375"/><text x="24" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">N</text></g></svg></div>
+    <div id="scalebar"><i></i><b></b></div>
+    <div id="m2dTag"></div>
+    <div id="cutBadge" role="status"><span></span><button type="button">Restore</button></div>
+    <div class="hud">
+      <div class="chipbox"><div class="k">Floors with an outline, in range</div><div class="v" id="hudv">-</div><div class="s" id="hudsub"></div><button type="button" class="ibtn" data-areainfo="1" aria-haspopup="dialog" title="Area details: totals by grade, special requirements, carpet"><i>i</i> Area details</button></div>
+      <div class="chipbox" id="hudLegend"></div>
+    </div>
+  </div>
+  <aside class="panel" id="panel" aria-label="Options">
+    <div class="phead"><b>Options</b><span id="pstatus"></span><button class="btn" id="pAll" title="Collapse or expand every Options section">Collapse all</button><button class="btn" id="pClose" aria-label="Close the options panel">Close</button></div>
+    <div id="noteLine"></div>
+    <div id="pbody"></div>
+    <div id="modStatus"></div>
+  </aside>
+</div>
+<div id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle"><div class="box"><div class="hd"><b id="aiTitle">Area details</b><button type="button" class="btn" id="aiClose" aria-label="Close area details">Close</button></div><div class="bd" id="aiBody"></div></div></div>
+<div id="rsModal" role="alertdialog" aria-modal="true" aria-labelledby="rsMsg"><div class="box"><p id="rsMsg"></p><div class="btns"><button type="button" class="btn" id="rsCancel">Cancel</button><button type="button" class="btn" id="rsGo">Reset anyway</button></div></div></div>
+
+
+
+<div class="j3-credit">Made by Vivek Bhole</div>
+</body>
+</html>

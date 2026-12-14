@@ -1,0 +1,6 @@
+.atlasBlockChip{border-left:4px solid #f08c00}
+.atlasBlockChip[hidden]{display:none}
+.atlasBlockChip small{display:block;opacity:.75}
+.atlasBlockChip strong{display:block}
+
+@media (max-width:650px){html.j3active #stage .views{justify-content:flex-start}}

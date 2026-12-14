@@ -1,0 +1,53 @@
+#j3WebglFallback {
+  width: min(70rem, 100%);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #27221b;
+  overflow-wrap: anywhere;
+}
+#j3WebglFallback h1 { margin: 0; font-size: clamp(1.4rem, 5vw, 2.1rem); }
+#j3WebglFallback p { margin-block: .65rem; }
+#j3WebglFallback a { color: #74251e; text-decoration: underline; }
+#j3WebglFallback a:not([hidden]) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+#j3WebglFallback :focus {
+  outline: 3px solid #135789;
+  outline-offset: 3px;
+}
+#j3WebglFallback .j3fb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .375rem 1.25rem;
+  margin-block: .75rem;
+}
+#j3WebglFallback label { display: block; font-weight: 700; }
+#j3WebglFallback select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .65rem;
+  border: 1px solid #675d4f;
+  border-radius: .375rem;
+  background: #fff;
+  color: #27221b;
+  font: inherit;
+}
+#j3WebglFallback .j3fb-plan:not(:empty) {
+  padding: .25rem;
+  border: 1px solid #675d4f;
+  border-radius: .375rem;
+  background: #fff;
+}
+#j3WebglFallback .j3fb-plan img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(56vh, 46rem);
+  object-fit: contain;
+}
+@media (forced-colors: active) {
+  #j3WebglFallback :focus { outline-color: Highlight; }
+}

@@ -1,0 +1,23 @@
+/* Clear highlight (the Overview | Close-up switch was removed: Show units never zooms into the object) */
+.atlasZoomSwitch{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px;flex-wrap:wrap}
+.atlasZoomSwitch .btn{padding:5px 11px;min-height:0}
+.atlasPlanTools .atlasZoomSwitch{margin:0 0 0 8px}
+.atlasZoomOnPlan{background:rgba(255,255,255,.92);border-radius:999px;padding:2px 6px}
+@media (max-width:600px){.atlasZoomSwitch{font-size:12px}.atlasZoomSwitch .btn{padding:4px 8px}}
+.atlasZoomClear{margin-left:4px}
+.atlasZoomClear:disabled{opacity:.45;cursor:default}
+.atlasBrowse .atlasZoomSwitch{flex:none;margin:0 0 0 8px;flex-wrap:nowrap;white-space:nowrap}
+.atlasBlockChip{pointer-events:auto}
+.atlasBlockChip .atlasZoomSwitch{margin:6px 0 0;pointer-events:auto}
+
+/* phone: the units chip is a one-line pill at the top edge of the stage */
+@media (max-width:600px){
+  #stage > .atlasChipPill{position:absolute;top:58px;left:8px;right:8px;bottom:auto;z-index:6;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;padding:3px 8px;min-height:0;border-left-width:4px}
+  #stage > .atlasChipPill[hidden]{display:none}
+  #stage > .atlasChipPill > strong{display:none}
+  #stage > .atlasChipPill > small{display:block;white-space:nowrap;opacity:1;font-weight:700;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;margin:0}
+  #stage > .atlasChipPill .atlasZoomSwitch{margin:0 0 0 auto;gap:4px;flex-wrap:nowrap;white-space:nowrap;flex:none}
+  #stage > .atlasChipPill .atlasZoomSwitch .btn{padding:3px 8px;font-size:12px;min-height:30px;line-height:1.2}
+  #stage > .atlasChipPill .atlasZoomSwitch .atlasZoomClear{margin-left:2px;font-size:0 !important;padding:3px 10px}
+  #stage > .atlasChipPill .atlasZoomClear::after{content:"Clear";font-size:12px}
+}
